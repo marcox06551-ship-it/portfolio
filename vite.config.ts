@@ -16,6 +16,28 @@ const previewHeaders = {
   "X-Frame-Options": "DENY",
 };
 
+const SITE_URL = "https://marcox06551-ship-it.github.io/portfolio/";
+
+// Per-page head metadata for the routes that have their own page folder.
+const staticPages = [
+  {
+    route: "privacy-policy",
+    title: "Privacy Policy — Anurag Thakur",
+    description:
+      "Privacy Policy for the portfolio website of Anurag Thakur. Learn how the site handles visitor data, cookies, external links and contact by email.",
+  },
+  {
+    route: "security",
+    title: "Security — Anurag Thakur",
+    description:
+      "Security page for the portfolio website of Anurag Thakur. Learn about HTTPS, secure hosting, security headers and responsible vulnerability reporting.",
+  },
+] as const;
+
+function stripMeta(html: string, pattern: RegExp) {
+  return html.replace(pattern, "");
+}
+
 // GitHub Pages is a static host. Copy index.html to 404.html and to each page
 // folder so direct URLs like /portfolio/privacy-policy and /portfolio/security load.
 function githubPagesFallback(): Plugin {
@@ -26,11 +48,48 @@ function githubPagesFallback(): Plugin {
       const dist = path.resolve(__dirname, "dist");
       const index = path.join(dist, "index.html");
       if (!fs.existsSync(index)) return;
-      fs.copyFileSync(index, path.join(dist, "404.html"));
-      for (const route of ["privacy-policy", "security"]) {
-        const dir = path.join(dist, route);
+      const shell = fs.readFileSync(index, "utf8");
+      fs.writeFileSync(path.join(dist, "404.html"), shell);
+
+      for (const page of staticPages) {
+        const url = `${SITE_URL}${page.route}/`;
+        let html = shell;
+        html = html.replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`);
+        html = html.replace(
+          /<meta\s+name="description"[^>]*>/,
+          `<meta\n      name="description"\n      content="${page.description}"\n    />`,
+        );
+        html = html.replace(
+          /<link rel="canonical"[^>]*>/,
+          `<link rel="canonical" href="${url}" />`,
+        );
+        html = html.replace(
+          /<meta\s+property="og:title"[^>]*>/,
+          `<meta property="og:title" content="${page.title}" />`,
+        );
+        html = html.replace(
+          /<meta\s+property="og:description"[\s\S]*?\/>/,
+          `<meta\n      property="og:description"\n      content="${page.description}"\n    />`,
+        );
+        html = html.replace(
+          /<meta\s+property="og:url"[^>]*>/,
+          `<meta property="og:url" content="${url}" />`,
+        );
+        html = stripMeta(
+          html,
+          /<meta\s+name="twitter:title"[^>]*\s*\/>/,
+        );
+        html = stripMeta(
+          html,
+          /<meta\s+name="twitter:description"[^>]*\s*\/>/,
+        );
+        html = html.replace(
+          /<meta\s+name="twitter:card"[^>]*>/,
+          `<meta name="twitter:card" content="summary_large_image" />\n    <meta name="twitter:title" content="${page.title}" />\n    <meta\n      name="twitter:description"\n      content="${page.description}"\n    />`,
+        );
+        const dir = path.join(dist, page.route);
         fs.mkdirSync(dir, { recursive: true });
-        fs.copyFileSync(index, path.join(dir, "index.html"));
+        fs.writeFileSync(path.join(dir, "index.html"), html);
       }
     },
   };
