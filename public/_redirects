@@ -1,0 +1,3 @@
+# Netlify and Cloudflare Pages fallback so direct page URLs load the app.
+/privacy-policy  /index.html  200
+/security        /index.html  200

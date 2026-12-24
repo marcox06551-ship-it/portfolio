@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --background-secondary: #090909;
+  --surface: #111111;
+  --surface-hover: #171717;
+
+  --foreground: #ffffff;
+  --muted: #a1a1aa;
+  --muted-secondary: #71717a;
+
+  --accent: #ff3b1f;
+  --accent-secondary: #991b1b;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+
+  --button-primary: #ffffff;
+  --button-primary-text: #050505;
+
+  --radius-card: 16px;
+  --radius-button: 999px;
+
+  --transition-fast: 180ms;
+  --transition-normal: 250ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-secondary: var(--muted-secondary);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-line: var(--border);
+  --color-line-hover: var(--border-hover);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 16px;
+  --radius-button: 999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--background);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(255, 59, 31, 0.32);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-foreground;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  /* Crimson eclipse: a dark disc with a thin crimson rim and a soft falloff. */
+  .eclipse-glow {
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(153, 27, 27, 0.34) 0%,
+      rgba(153, 27, 27, 0.15) 32%,
+      rgba(255, 59, 31, 0.05) 46%,
+      rgba(5, 5, 5, 0) 66%
+    );
+    filter: blur(40px);
+    opacity: 0.7;
+  }
+
+  .eclipse-disc {
+    background: radial-gradient(
+      circle at 50% 50%,
+      #050505 0%,
+      #050505 17.6%,
+      #ff3b1f 18.4%,
+      #e2331b 19%,
+      #991b1b 20.3%,
+      rgba(153, 27, 27, 0.42) 29%,
+      rgba(153, 27, 27, 0.12) 41%,
+      rgba(5, 5, 5, 0) 54%
+    );
+  }
+
+  .eclipse-disc::after {
+    content: "";
+    position: absolute;
+    inset: 15.6%;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 59, 31, 0.22);
+  }
+
+  .section-shell {
+    @apply relative border-t border-line;
+  }
+
+  .motion-overlay[data-state="open"] {
+    animation: overlay-in 200ms ease-out;
+  }
+
+  .motion-sheet[data-state="open"] {
+    animation: sheet-in 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-dialog[data-state="open"] {
+    animation: dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .eclipse-glow {
+    opacity: 0.5;
+    filter: blur(24px);
+  }
+
+  .eclipse-disc {
+    opacity: 0.85;
+  }
+}
