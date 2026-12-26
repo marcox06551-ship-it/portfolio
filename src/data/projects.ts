@@ -31,25 +31,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     number: "01",
-    slug: "youtube-ai-clipper",
-    title: "YouTube AI Clipper",
-    category: "Media Automation / Software Development",
-    description:
-      "A utility that extracts video segments from YouTube URLs using timestamps and handles media files to automate parts of the manual editing workflow.",
-    tags: ["Python", "Video Processing", "Git", "GitHub", "AI-assisted Development"],
-    image: withBase("/images/projects/youtube-ai-clipper.webp"),
-    imageAlt: "YouTube AI Clipper interface with a video timeline and clip list",
-    liveUrl: null,
-    // Verified from the local Git remote of the youtube_ai_clipper repository.
-    repoUrl: "https://github.com/marcox06551-ship-it/youtube-ai-clipper",
-    highlights: [
-      "Extracts video segments from YouTube URLs using start and end timestamps.",
-      "Handles media files to automate parts of the manual editing workflow.",
-      "Built with Python and AI-assisted development tools, tracked with Git and GitHub.",
-    ],
-  },
-  {
-    number: "02",
     slug: "web-security-scanner",
     title: "SecureScan",
     category: "Cybersecurity / Web Security Assessment",
@@ -68,7 +49,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    number: "03",
+    number: "02",
     slug: "audio-annotation",
     title: "Audio Annotation",
     category: "AI / Data Annotation",
