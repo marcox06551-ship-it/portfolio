@@ -20,6 +20,7 @@ export function Certifications() {
   const [selected, setSelected] = useState<Certification | null>(null);
   const [imageFailed, setImageFailed] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState<Record<number, boolean>>({});
 
   function openCertificate(certification: Certification) {
     setSelected(certification);
@@ -53,8 +54,25 @@ export function Certifications() {
                   aria-label={`View certificate: ${certification.name} from ${certification.provider}, ${certification.date}`}
                   className="group flex h-full w-full cursor-pointer items-start gap-4 rounded-card border border-line bg-surface p-6 text-left transition-[border-color,background-color] duration-300 hover:border-line-hover hover:bg-surface-hover sm:p-7"
                 >
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-background-secondary text-muted transition-colors duration-200 group-hover:text-accent">
-                    <Icon className="size-5" aria-hidden="true" />
+                  <span className="relative inline-flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-background-secondary text-muted transition-colors duration-200 group-hover:text-accent">
+                    {thumbFailed[index] ? (
+                      <Icon className="size-5" aria-hidden="true" />
+                    ) : (
+                      <img
+                        src={certification.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        onError={() =>
+                          setThumbFailed((current) => ({
+                            ...current,
+                            [index]: true,
+                          }))
+                        }
+                        className="size-full object-cover"
+                      />
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-base font-semibold tracking-[-0.01em] text-foreground sm:text-[17px]">

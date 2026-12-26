@@ -107,6 +107,13 @@ export const certifications: Certification[] = [
     imageAlt: "HP LIFE certificate for Professional Networking for Career Growth",
   },
   {
+    name: "Critical Thinking in the AI Era",
+    provider: "HP LIFE",
+    date: "March 2026",
+    image: withBase("/images/certificates/hp-life-critical-thinking-ai-era.png"),
+    imageAlt: "HP LIFE certificate for Critical Thinking in the AI Era",
+  },
+  {
     name: "Tata Cybersecurity Analyst Job Simulation",
     provider: "Forage",
     date: "July 2026",
