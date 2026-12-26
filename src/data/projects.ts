@@ -51,21 +51,20 @@ export const projects: Project[] = [
   {
     number: "02",
     slug: "web-security-scanner",
-    title: "Web Security Scanner",
-    category: "Cybersecurity / Automation",
+    title: "SecureScan",
+    category: "Cybersecurity / Web Security Assessment",
     description:
-      "An automated web security scanning project that generates structured output for reviewing scan results.",
-    tags: ["Python", "Cybersecurity", "Automation", "Git", "Visual Studio Code"],
+      "An AI-powered web security assessment platform with passive HTTPS/TLS, security header, cookie, and redirect checks, plus user accounts and scan history.",
+    tags: ["FastAPI", "React", "TypeScript", "Python", "Security", "GitHub Pages"],
     image: withBase("/images/projects/web-security-scanner.webp"),
-    imageAlt: "Web Security Scanner dashboard with a findings list and scan output",
-    liveUrl: null,
-    // TODO: add the verified repository URL for Web Security Scanner here.
-    // It was not found in the local workspace, so no button is shown yet.
-    repoUrl: null,
+    imageAlt: "SecureScan dashboard with scan results and security score",
+    liveUrl: "https://marcox06551-ship-it.github.io/security-scanner/",
+    // Verified from the security-scanner repository.
+    repoUrl: "https://github.com/marcox06551-ship-it/security-scanner",
     highlights: [
-      "Automates web security scanning with Python.",
-      "Generates structured output that makes scan results easier to review.",
-      "Developed and tracked with Visual Studio Code and Git.",
+      "Runs passive HTTPS/TLS, security header, cookie, and redirect checks.",
+      "Provides user accounts and saved scan history.",
+      "Frontend hosted on GitHub Pages; backend built with FastAPI.",
     ],
   },
   {
